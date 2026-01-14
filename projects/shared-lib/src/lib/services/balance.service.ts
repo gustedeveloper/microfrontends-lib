@@ -19,7 +19,9 @@ export class BalanceService {
   }
 
   private calculateTotal(transactions: Transaction[]): number {
-    return transactions.reduce((sum, tx) => sum + parseFloat(tx.amount), 0);
+    return transactions
+      .filter((tx) => tx.status === 'Processed')
+      .reduce((sum, tx) => sum + parseFloat(tx.amount), 0);
   }
 
   updateBalance(transactions: Transaction[]): void {
