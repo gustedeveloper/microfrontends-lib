@@ -4,12 +4,21 @@ export interface Transaction {
   concept: string;
   remitter: string;
   amount: string;
-  status: 'Pending' | 'Processed';
-  destination: 'Cuenta principal' | 'Cuenta ahorro' | 'Tarjeta crédito';
+  status: 'pending' | 'processed';
+  destination: 'cuenta principal' | 'cuenta ahorro' | 'tarjeta credito';
 }
 
 export interface DetailRow {
   label: string;
   value: string | number;
   type?: 'text' | 'currency' | 'date';
+}
+
+export interface PaginatedResponse {
+  data: Transaction[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  balance: number;
 }

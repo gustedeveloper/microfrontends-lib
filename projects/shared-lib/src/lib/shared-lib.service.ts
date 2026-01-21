@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { Transaction } from './interfaces';
+import { Transaction } from './interfaces/transaction.interface';
 
 @Injectable({
   providedIn: 'root',
